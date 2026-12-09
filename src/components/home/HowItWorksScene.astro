@@ -9,7 +9,11 @@
 import { Image } from "astro:assets";
 import YouTubeEmbed from "../YouTubeEmbed.astro";
 import { HOME, type Lang } from "../../data/home";
-import howItWorksImage from "../../assets/images/how-it-works.jpg";
+import howItWorksImageEn from "../../assets/images/how-it-works.jpg";
+// Same composite, Thai labels ("กระบวนการทำทรีตเมนต์") — Bee Choo's own artwork, already
+// used on the Herbal-vs-Transplant page. Swapped in for TH per the Thai proofreading
+// sheet's "image to TH" rows (home, hair-loss, grey-hair). Same 800x419 frame.
+import howItWorksImageTh from "../../assets/images/herbal-vs-transplant/treatment-process-th.jpg";
 
 // `copy` is an optional override used by the TREATMENT pages only. On the homepage the
 // 4 steps live solely inside the image + its alt text (Crispin's explicit image-only
@@ -30,6 +34,7 @@ interface Props {
 }
 
 const { lang, copy, background, video } = Astro.props;
+const howItWorksImage = lang === "th" ? howItWorksImageTh : howItWorksImageEn;
 const bgClass = background === "earth" ? "bg-surface-botanical" : background === "white" ? "bg-surface" : "";
 const t = HOME.howItWorks;
 const videoId = video?.id ?? t.videoId;
