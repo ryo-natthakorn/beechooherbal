@@ -232,18 +232,20 @@ const SKIP = [
   [/^ฮาร์ลีย์ เอสที แฮร์ เซ็นเตอร์/, "named-competitor (Harley St.) profile paragraph, dropped"],
   [/^ไทยแฮร์เซ็นเตอร์เป็นศูนย์รักษาเรื่องผมร่วงผมบาง/, "named-competitor (Thai Hair Center) profile paragraph, dropped"],
   [/^ราคาค่ารักษา: 940 บาทต่อเดือน/, "named-competitor price line, dropped"],
+  // (SKIP patterns are matched against the NORMALISED fragment, so they use the folded
+  //  spelling ทรีตเมนต์ — see THAI_REVIEW_FOLDS.)
   [/^อ\.ฉันทมน พูลนิล/, "named-competitor (Mamma Herb) profile paragraph, dropped"],
-  [/^ราคาการทำทรีทเม้นท์โดยประมาณ/, "named-competitor estimated price line, dropped per confirmed decision"],
+  [/^ราคาการทำทรีตเมนต์โดยประมาณ/, "named-competitor estimated price line, dropped per confirmed decision"],
   [/^บีชู ได้ก่อตั้งเมื่อปี 2000/, "old Bee Choo self-listing paragraph inside the dropped competitor comparison, superseded by the page's own current pricing"],
-  [/^บีชู ออริจิน เป็นทรีทเม้นท์ซาลอนและคลินิกรักษาผมร่วงที่ใหญ่ที่สุด/, "old Bee Choo self-listing paragraph inside the dropped competitor comparison, superseded by the page's own current pricing"],
-  [/^ราคาการทำทรีทเม้นท์\s*:\s*800\s*-1,200 บาท/, "old TH price line — the page's own current HOME.pricing table is used instead so the two can never drift apart"],
-  [/^คุณเคยสังเกตไหมว่าคุณไม่สามารถหาราคาการทำทรีทเม้นท์.*และวีธีเดียวที่คุณสามารถทราบ/, "kept only the real hook sentence, verbatim, as COST_INTRO.hook; the following stale-methodology sentences were dropped"],
+  [/^บีชู ออริจิน เป็นทรีตเมนต์ซาลอนและคลินิกรักษาผมร่วงที่ใหญ่ที่สุด/, "old Bee Choo self-listing paragraph inside the dropped competitor comparison, superseded by the page's own current pricing"],
+  [/^ราคาการทำทรีตเมนต์\s*:\s*800\s*-1,200 บาท/, "old TH price line — the page's own current HOME.pricing table is used instead so the two can never drift apart"],
+  [/^คุณเคยสังเกตไหมว่าคุณไม่สามารถหาราคาการทำทรีตเมนต์.*และวีธีเดียวที่คุณสามารถทราบ/, "kept only the real hook sentence, verbatim, as COST_INTRO.hook; the following stale-methodology sentences were dropped"],
   [/^เพื่อช่วยให้ทุกท่านทั้งหลายไม่เสียดายเวลา/, "stale 2018 forum-research methodology dropped, see treatment-cost.ts header"],
   [/^ราคาดังกล่าวคือราคาที่เราค้นเจอเมื่อวันที่ 25 กันยายน 2561/, "stale 2018 forum-research methodology dropped, see treatment-cost.ts header"],
   // Heading swapped for the existing UI.toc.howItWorks string per the plan's
   // decision to minimize new composed chrome (content itself is verbatim).
   [/^how bee choo herbal's treatment works$/i, "heading reuses existing UI.toc.howItWorks string instead of a new composed heading; body copy is verbatim"],
-  [/^ทรีทเม้นท์ของบีชู เฮอร์เบิล ทำงานอย่างไร\?$/, "heading reuses existing UI.toc.howItWorks string instead of a new composed heading; body copy is verbatim"],
+  [/^ทรีตเมนต์ของบีชู เฮอร์เบิล ทำงานอย่างไร\?$/, "heading reuses existing UI.toc.howItWorks string instead of a new composed heading; body copy is verbatim"],
   [/^watch our transparent treatment process$/i, "video section chrome, superseded by the generic YouTubeEmbed section heading"],
   [/^bee choo thailand locations$/i, "outlet/phone chrome, superseded by <LocationsBand>"],
   [/^(tawanna, bangkapi outlet|siam square one \(floor 6\)|ratchada soi 7 lane 4|the master @ bts udomsuk)$/i, "individual outlet name, superseded by <LocationsBand>"],
@@ -317,15 +319,54 @@ const decode = (s) =>
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">");
 
+/**
+ * DELIBERATE Thai copy corrections (2026-12-09) — from the Thai proofreading sheet
+ * ("Website revise", reviewed by Bee Choo's own team, applied on Ryo's instruction:
+ * "แก้ทรีทเมนท์หมดเลย ยกเว้น url"). The legacy WordPress text is the snapshot this
+ * script compares against, so without these folds every corrected word reads as
+ * dropped copy.
+ *
+ * Applied to BOTH sides, after the presentation folds below, so a fold can only ever
+ * make two spellings compare equal — it can never hide a sentence that went missing.
+ * Each entry is one reviewed correction; anything not listed here still has to match.
+ * URLs/slugs were NOT changed (ทรีทเม้นท์ survives in 4 live paths) — that is a
+ * separate SEO decision still pending.
+ */
+const THAI_REVIEW_FOLDS = [
+  // ทรีทเม้นท์ / ทรีทเมนท์ / ทรีทเมนต์ / ทรีตเม้นต์ / ทรีทเม้นต์ -> ทรีตเมนต์ (sitewide).
+  [/ทรี[ทต]เม้?น[ทต]์/g, "ทรีตเมนต์"],
+  // One legacy string is truncated mid-word ("...และในการทำทรีทเม้").
+  [/ทรีทเม้(?!น)/g, "ทรีตเมนต์"],
+  [/ครีมทรีตเมนต์(?:สมุนไพร)?/g, "ครีมสมุนไพร"],
+  [/100 ?เปอร์เซ็น(?:ต์)?/g, "100%"],
+  [/บีชู ?เฮอร์บัล/g, "บีชู เฮอร์เบิล"],
+  [/ครีมปกปิดผมขาวตัวเด็ด/g, "ครีมสมุนไพรปิดผมขาวตัวเด็ด"],
+  [/ปรัฐสภาพผม/g, "ปรับสภาพหนังศีรษะ"],
+  [/สมุนไรพ/g, "สมุนไพร"],
+  [/ก่อนและหลังหลังจาก/g, "ก่อนและหลัง หลังจาก"],
+  [/หลังจาทำ/g, "หลังจากทำ"],
+  [/ปลดล็อครูขุมขนที่อุดตันและล้างรังแคออกมา/g, "ปลดล็อครูขุมขนที่อุดตัน ขจัดรังแคและสิ่งสกปรกที่สะสมบนหนังศีรษะ"],
+  [/กลาก - ขี้กลากหนังหัว \(ติดจากเชื้อรา\)/g, "กลากที่หนังศีรษะ (เชื้อรา)"],
+  // Factual correction from the sheet: the flagship salon is Udomsuk, Bang Na.
+  [/เขตตะวันนา บางกะปิ/g, "เขตบางนา อุดมสุข"],
+  // Product line update from the sheet (dandruff Benefits, TH only — EN still names
+  // the Purity range; flagged for Crispin).
+  [/บีชู เพียวริตี้ รีแพร์ แชมพู, เพียวริตี้ รีมูฟ แชมพู และ ครีมนวด เพียวริตี้ รีแพร์/g,
+    "บีชู รีคัพเวอร์ อะมิโน แชมพู, เอสเซ้นส์ แชมพู และ เพียวริตี้ รีแพร์ แฮร์ คอนดิชันเนอร์"],
+];
+
 /** Fold everything that is presentation rather than content. */
 const norm = (s) =>
-  decode(s)
-    .replace(/[‘’]/g, "'")
-    .replace(/[“”]/g, '"')
-    .replace(/[–—]/g, "-")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
+  THAI_REVIEW_FOLDS.reduce(
+    (acc, [re, to]) => acc.replace(re, to),
+    decode(s)
+      .replace(/[‘’]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/[–—]/g, "-")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase(),
+  );
 
 /**
  * The form actually compared: normalised, then ALL whitespace removed.

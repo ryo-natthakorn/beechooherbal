@@ -164,7 +164,7 @@ export const PRODUCTS: Product[] = [
         "Origin Organic Ginger Lime Shampoo is most suitable for those with extremely oily scalp.",
       ],
       th: [
-        "แชมพูที่มีส่วนประกอบของสารสกัดจากธรรมชาติและน้ำมันธรรมชาติ 100เปอร์เซ็น น้ำมันบริสุทธิ์จากมะนาวจะช่วยล้างน้ำมันออกจากหนังศีรษะอย่างมีประสิทธิภาพ ช่วยทำให้รากผมแข็งแรงขึ้น ช่วยบำรุงให้รากผมสามารถสร้างเส้นผมได้อย่างมีประสิทธิภาพและแข็งแรง",
+        "แชมพูที่มีส่วนประกอบของสารสกัดจากธรรมชาติและน้ำมันธรรมชาติ 100% น้ำมันบริสุทธิ์จากมะนาวจะช่วยล้างน้ำมันออกจากหนังศีรษะอย่างมีประสิทธิภาพ ช่วยทำให้รากผมแข็งแรงขึ้น ช่วยบำรุงให้รากผมสามารถสร้างเส้นผมได้อย่างมีประสิทธิภาพและแข็งแรง",
         "ออริจิน ออแกนิค จิงเจอร์ ไลม์ แชมพู เหมาะมากกับผู้ที่มีหนังศีรษะมันอย่างมาก",
       ],
     },
@@ -259,7 +259,7 @@ export const PRODUCTS: Product[] = [
     booster: {
       line: {
         en: "This tonic can be used together with our herbal treatment as a booster.",
-        th: "โทนิคตัวนี้สามารถใช้ควบคู่กับการทำทรีทเม้นท์สมุนไพรได้ เพื่อประสิทธิภาพที่ดีมากยิ่งขึ้น",
+        th: "โทนิคตัวนี้สามารถใช้ควบคู่กับการทำทรีตเมนต์สมุนไพรได้ เพื่อประสิทธิภาพที่ดีมากยิ่งขึ้น",
       },
       href: hairLossHref,
     },
@@ -334,7 +334,7 @@ export const PRODUCTS: Product[] = [
     booster: {
       line: {
         en: "Ampoule can be used together with our herbal treatment as a booster.",
-        th: "แอมพูลตัวนี้สามารถใช้ควบคู่กับการทำทรีทเม้นท์สมุนไพรเพื่อได้ผลที่มีประสิทธิภาพมากขึ้น",
+        th: "แอมพูลตัวนี้สามารถใช้ควบคู่กับการทำทรีตเมนต์สมุนไพรเพื่อได้ผลที่มีประสิทธิภาพมากขึ้น",
       },
       href: hairLossHref,
     },
@@ -344,9 +344,9 @@ export const PRODUCTS: Product[] = [
     category: "tonics",
     // Legacy EN heading is ALL-CAPS ("SCALP TREATMENT ESSENCE") — Title Cased here to
     // match the other 17 product headings; TH heading had literal &nbsp; runs, cleaned.
-    name: { en: "Scalp Treatment Essence", th: "สเกาป์ ทรีทเม้นท์ เอสเซ้นส์" },
+    name: { en: "Scalp Treatment Essence", th: "สเกาป์ ทรีตเมนต์ เอสเซ้นส์" },
     image: scalpTreatmentEssence,
-    alt: { en: "Bee Choo Scalp Treatment Essence bottle", th: "ขวดสเกาป์ ทรีทเม้นท์ เอสเซ้นส์ บีชู" },
+    alt: { en: "Bee Choo Scalp Treatment Essence bottle", th: "ขวดสเกาป์ ทรีตเมนต์ เอสเซ้นส์ บีชู" },
     paragraphs: {
       en: [
         "Promote healthy hair growth. If your scalp is not cared for, your hair growth will be slowed, and the hair that does grow may be more fragile and prone to breakage, irritated scalp formulated with Bee Choo essence.",
@@ -366,17 +366,17 @@ export const PRODUCTS: Product[] = [
   {
     slug: "treatment-spa-creme",
     category: "spas",
-    name: { en: "Treatment Spa Creme", th: "ทรีทเม้นท์ สปา ครีม" },
+    name: { en: "Treatment Spa Creme", th: "ทรีตเมนต์ สปา ครีม" },
     image: treatmentSpaCreme,
-    alt: { en: "Bee Choo Treatment Spa Creme tub", th: "กระปุกทรีทเม้นท์ สปา ครีม บีชู" },
+    alt: { en: "Bee Choo Treatment Spa Creme tub", th: "กระปุกทรีตเมนต์ สปา ครีม บีชู" },
     paragraphs: {
       en: [
         "Specially designed for coarse, dry or natural curly hair. One step convenience to penetrate deeply to deliver optimum protein to the hair to its most natural state. Unique formulation containing special softening and conditioning agents. Perfect treatment choice for dry and damaged hair.",
         "The Spa can be used during herbal treatment process for softer hair ends post treatment.",
       ],
       th: [
-        "ทรีทเม้นท์ สปา ครีมถูกออกแบบมาเพื่อผมแห้งเสีย หยาบกระด้าง หรือผู้ที่มีผมหยิกธรรมชาติ ใช้เพียงขั้นตอนเดียวก็จะทำให้เส้นผมได้สารบำรุงและโปรตีนจากธรรมชาติที่จะแทรกซึมเข้าสู่เส้นผม ทรีทเม้นท์ตัวนี้เป็นทรีทเม้นท์สำหรับผมแห้งเสียอย่างสมบูรณ์แบบ",
-        "ทรีทเม้นท์ สปา ครีม สามารถใช้ได้ในระหว่างการทำทรีทเม้นท์สมุนไพรเพื่อผมที่นุ่มสลวยหลังจากการทำทรีทเม้นท์",
+        "ทรีตเมนต์ สปา ครีมถูกออกแบบมาเพื่อผมแห้งเสีย หยาบกระด้าง หรือผู้ที่มีผมหยิกธรรมชาติ ใช้เพียงขั้นตอนเดียวก็จะทำให้เส้นผมได้สารบำรุงและโปรตีนจากธรรมชาติที่จะแทรกซึมเข้าสู่เส้นผม ทรีตเมนต์ตัวนี้เป็นทรีตเมนต์สำหรับผมแห้งเสียอย่างสมบูรณ์แบบ",
+        "ทรีตเมนต์ สปา ครีม สามารถใช้ได้ในระหว่างการทำทรีตเมนต์สมุนไพรเพื่อผมที่นุ่มสลวยหลังจากการทำทรีตเมนต์",
       ],
     },
   },
@@ -401,15 +401,15 @@ export const PRODUCTS: Product[] = [
   {
     slug: "ceramide-hair-treatment-oil",
     category: "spas",
-    name: { en: "Ceramide Hair Treatment Oil", th: "เซรามาย แฮร์ ทรีทเม้นท์ ออยล์" },
+    name: { en: "Ceramide Hair Treatment Oil", th: "เซรามาย แฮร์ ทรีตเมนต์ ออยล์" },
     image: ceramideHairTreatmentOil,
-    alt: { en: "Bee Choo Ceramide Hair Treatment Oil bottle", th: "ขวดเซรามาย แฮร์ ทรีทเม้นท์ ออยล์ บีชู" },
+    alt: { en: "Bee Choo Ceramide Hair Treatment Oil bottle", th: "ขวดเซรามาย แฮร์ ทรีตเมนต์ ออยล์ บีชู" },
     paragraphs: {
       en: [
         "Ceramide Hair Treatment Oil provides all the best benefits for your hair without weighting it down. Formulated with ceramides and avocado oil, it helps to condition and moisturized hair, leaving your locks smooth and silky. Protect your hair from sun damage and treat your hair ends to a nourishing oil treatment today!",
       ],
       th: [
-        "เซรามาย แฮร์ ทรีทเม้นท์ ออยล์ ให้ประโยชน์สูงสุดแก่เส้นผมของคุณโดยไม่ทำให้ผมเสีย ด้วยสารสกัดจากเซราไมด์และน้ำมันอะโวคาโด ช่วยปรับสภาพและให้ความชุ่มชื้นแก่เส้นผม ทำให้ล็อคผมเรียบลื่น ปกป้องเส้นผมของคุณจากการทำร้ายของแสงแดดและดูแลปลายผมด้วยทรีทเม้นท์น้ำมันบำรุงผมวันนี้!",
+        "เซรามาย แฮร์ ทรีตเมนต์ ออยล์ ให้ประโยชน์สูงสุดแก่เส้นผมของคุณโดยไม่ทำให้ผมเสีย ด้วยสารสกัดจากเซราไมด์และน้ำมันอะโวคาโด ช่วยปรับสภาพและให้ความชุ่มชื้นแก่เส้นผม ทำให้ล็อคผมเรียบลื่น ปกป้องเส้นผมของคุณจากการทำร้ายของแสงแดดและดูแลปลายผมด้วยทรีตเมนต์น้ำมันบำรุงผมวันนี้!",
       ],
     },
     taglines: { en: ["For all hair types, especially for dull and damaged hair."], th: ["เหมาะสำหรับทุกสภาพเส้นผม โดยเฉพาะผมบอบบางและผมเสีย"] },

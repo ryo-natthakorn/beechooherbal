@@ -69,13 +69,13 @@ export const ABOUT: AboutContent = {
     description: {
       en: "Bee Choo Origin has provided natural, safe herbal hair and scalp treatment in Thailand for over 18 years — read our story, values and mission.",
       // ⚠ Composed, not transcribed — the live TH page has no Yoast description of its own. Needs Crispin's sign-off.
-      th: "บีชู ออริจิน ให้บริการทรีทเม้นท์สมุนไพรธรรมชาติดูแลเส้นผมและหนังศีรษะในประเทศไทยมากว่า 18 ปี อ่านเรื่องราว ค่านิยม และพันธกิจของเรา",
+      th: "บีชู ออริจิน ให้บริการทรีตเมนต์สมุนไพรธรรมชาติดูแลเส้นผมและหนังศีรษะในประเทศไทยมากว่า 18 ปี อ่านเรื่องราว ค่านิยม และพันธกิจของเรา",
     },
   },
   hero: {
     heading: {
       en: "About Bee Choo Herbal",
-      th: "เกี่ยวกับบีชู เฮอร์บัล",
+      th: "เกี่ยวกับบีชู เฮอร์เบิล",
     },
     image: flagshipPhoto,
     caption: "Bee Choo's Flagship Store at Udomsuk, Bangna. Opened in July 2018",
@@ -122,22 +122,22 @@ export const ABOUT: AboutContent = {
       },
       {
         en: "Whether you are facing Hair loss, dandruff, damaged hair or oily scalp, our 100% natural, safe, highly effective herbal hair treatment brings you a healthier scalp. We do this using natural herbs made from a combination by leveraging modern advance extraction technology, that includes Chuan Xiong, Ginseng, Dang Gui, He Shou Wu and Ling Zhi.",
-        th: "ทรีทเม้นท์ของเราจะช่วยให้ปัญหาผมของคุณดีขึ้น ไม่ว่าคุณจะเผชิญปัญหาอยู่กับ ผมร่วง รังแค ผมเสีย หรือ หนังศีรษะมัน ทรีทเม้นท์ของเรามีส่วนประกอบจากธรรมชาติ 100เปอร์เซ็น ได้แก่ ซวนซง โสม ตังกุย ห่อสิ่วโอว และ เห็ดหลินจือ ซึ่งมีความปลอดภัยต่อเส้นผมและหนังศีรษะ และสามารถเห็นผลได้อย่างมีประสิทธิภาพ",
+        th: "ทรีตเมนต์ของเราจะช่วยให้ปัญหาผมของคุณดีขึ้น ไม่ว่าคุณจะเผชิญปัญหาอยู่กับ ผมร่วง รังแค ผมเสีย หรือ หนังศีรษะมัน ทรีตเมนต์ของเรามีส่วนประกอบจากธรรมชาติ 100% ได้แก่ ซวนซง โสม ตังกุย ห่อสิ่วโอว และ เห็ดหลินจือ ซึ่งมีความปลอดภัยต่อเส้นผมและหนังศีรษะ และสามารถเห็นผลได้อย่างมีประสิทธิภาพ",
       },
       {
         en: "We bring with us over 18 years of experience in the hair loss treatment industry to Bangkok. We aim to provide the beautiful people of Thailand safe, honest and affordable hair care. At our outlets in Singapore, we have a 98.9% satisfaction rating from our customers and also won numerous highly prestigious awards and accolades over the years.",
-        th: "พวกเรามีประสบการณ์ในการรักษาผมหลุดร่วงมาเป็นเวลา 18 ปี และในตอนนี้เราได้อยากให้คนไทยได้สัมผัสกับผลิตภัณฑ์บำรุงผมที่มีความซื่อสัตย์ ปลอดภัย และราคาเป็นมิตร สำหรับที่สิงคโปร์ 98.9% ของลูกค้าพึงพอใจในซาลอนของเรา และเราก็ยังได้รับรางวัลมากมายในเวลาหลายปีมานี้ จุดเด่นของเรานั้นรวมไปถึงทรีทเม้นท์ที่สามารถเลือกตามสภาพของเส้นผม หนังศีรษะได้ และตรงตามความต้องการของลูกค้าแต่ละคนด้วย",
+        th: "พวกเรามีประสบการณ์ในการรักษาผมหลุดร่วงมาเป็นเวลา 18 ปี และในตอนนี้เราได้อยากให้คนไทยได้สัมผัสกับผลิตภัณฑ์บำรุงผมที่มีความซื่อสัตย์ ปลอดภัย และราคาเป็นมิตร สำหรับที่สิงคโปร์ 98.9% ของลูกค้าพึงพอใจในซาลอนของเรา และเราก็ยังได้รับรางวัลมากมายในเวลาหลายปีมานี้ จุดเด่นของเรานั้นรวมไปถึงทรีตเมนต์ที่สามารถเลือกตามสภาพของเส้นผม หนังศีรษะได้ และตรงตามความต้องการของลูกค้าแต่ละคนด้วย",
       },
       {
         en: "Visit our Hair Growth Consultants for a Healthier Head of Hair today! Let us help you to effectively repair scalp to encourage more hair growth! Consistently voted the best hair loss treatment salon in Singapore for more than 6 years from the Global Business Magazine!",
-        th: "มาปรึกษาผู้เชี่ยวชาญด้านการปลูกผมของเรากันนะคะ เพื่อสภาพเส้นผมและหนังศีรษะที่มีสุขภาพดีมากขึ้นในวันนี้! ให้พวกเราช่วยคุณรักษาหนังศีรษะอย่างมีประสิทธิภาพเพื่อผมที่ดกดำมากยิ่งขึ้น! ด้วยชื่อเสียงที่มีมาอย่างไม่ขาดสาย ทรีทเม้นท์ของเราได้ถูกโหวตให้เป็นทรีทเม้นท์รักษาผมหลุดร่วงที่ดีที่สุด เป็นเวลาติดต่อกันมากกว่า 6 ปี จากนิตยสาร โกลเบิล บิสเนส แม็กกาซีน",
+        th: "มาปรึกษาผู้เชี่ยวชาญด้านการปลูกผมของเรากันนะคะ เพื่อสภาพเส้นผมและหนังศีรษะที่มีสุขภาพดีมากขึ้นในวันนี้! ให้พวกเราช่วยคุณรักษาหนังศีรษะอย่างมีประสิทธิภาพเพื่อผมที่ดกดำมากยิ่งขึ้น! ด้วยชื่อเสียงที่มีมาอย่างไม่ขาดสาย ทรีตเมนต์ของเราได้ถูกโหวตให้เป็นทรีตเมนต์รักษาผมหลุดร่วงที่ดีที่สุด เป็นเวลาติดต่อกันมากกว่า 6 ปี จากนิตยสาร โกลเบิล บิสเนส แม็กกาซีน",
       },
     ],
   },
   video: {
     heading: {
       en: "Hear what our customers in bangkok, Thailand have to say about the herbal hair treatment",
-      th: "มาดูกันค่ะว่าลูกค้าของเราจะมีความคิดยังไงบ้างกับทรีทเม้นท์ของเรานะคะ",
+      th: "มาดูกันค่ะว่าลูกค้าของเราจะมีความคิดยังไงบ้างกับทรีตเมนต์ของเรานะคะ",
     },
     id: "37MCsANIJ-k",
     start: { en: 51, th: 68 },
