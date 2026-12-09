@@ -13,8 +13,6 @@ gallery:
     alt: 'หน้าร้าน Bee Choo สาขานครสวรรค์'
   - src: '../../../assets/images/events/nakhon-sawan/03-salon-floor.jpg'
     alt: 'พื้นที่ให้บริการทรีตเมนต์ภายในร้าน Bee Choo สาขานครสวรรค์'
-  - src: '../../../assets/images/events/nakhon-sawan/04-treatment.jpg'
-    alt: 'ลูกค้ากำลังรับทรีตเมนต์สมุนไพรที่ Bee Choo สาขานครสวรรค์'
   - src: '../../../assets/images/events/nakhon-sawan/05-wash-room.jpg'
     alt: 'ห้องสระผมภายในร้าน Bee Choo สาขานครสวรรค์'
   - src: '../../../assets/images/events/nakhon-sawan/07-wash-beds.jpg'
