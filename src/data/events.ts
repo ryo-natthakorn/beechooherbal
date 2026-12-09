@@ -69,7 +69,7 @@ export const EVENTS_SEO = {
   // literal, since the same drift would just recur at the next outlet opening.
   description: {
     en: "Grand openings, new outlets and news from Bee Choo Herbal Thailand — herbal scalp and hair-loss treatment, nationwide.",
-    th: "ข่าวสารการเปิดสาขาใหม่และกิจกรรมของ Bee Choo Herbal ประเทศไทย ทรีทเม้นท์สมุนไพรดูแลหนังศีรษะและปัญหาผมร่วง",
+    th: "ข่าวสารการเปิดสาขาใหม่และกิจกรรมของ Bee Choo Herbal ประเทศไทย ทรีตเมนต์สมุนไพรดูแลหนังศีรษะและปัญหาผมร่วง",
   },
 } as const;
 

@@ -106,7 +106,7 @@ export const HOME = {
   howItWorks: {
     heading: {
       en: "100% NATURAL HERBAL HAIR TREATMENT - HOW IT WORKS",
-      th: "ทรีตเมนต์สมุนไพร 100เปอร์เซ็น ให้ผลยังไงมาดูกัน!",
+      th: "ทรีตเมนต์สมุนไพร 100% ให้ผลยังไงมาดูกัน!",
     } as L,
     // Same 4 steps the process photos show, transcribed as real text (previously these
     // only existed in the image's alt attribute) — accessible and indexable. Also
@@ -119,7 +119,7 @@ export const HOME = {
         "Rinse and condition",
       ],
       th: [
-        "เสปรย์และนวดโทนิค",
+        "สเปรย์และนวดโทนิค",
         "ทาครีมสมุนไพร",
         "อบไอน้ำ 45 นาที",
         "ล้างและปรับสภาพหนังศีรษะ",

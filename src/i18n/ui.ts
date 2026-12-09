@@ -216,16 +216,16 @@ export const UI: Record<"en" | "th", UiStrings> = {
     toc: {
       about: "เกี่ยวกับอาการ",
       beforeAfter: "ผลก่อน-หลัง",
-      benefits: "ข้อดีของทรีทเม้นท์สมุนไพร",
-      howItWorks: "ขั้นตอนทรีทเม้นท์",
+      benefits: "ข้อดีของทรีตเมนต์สมุนไพร",
+      howItWorks: "ขั้นตอนทรีตเมนต์",
       pricing: "ราคา",
       reviews: "รีวิว",
       // "รางวัลการันตีคุณภาพ" — Ryo's wording. `การันตี` and `รางวัล` both already appear
       // in CROSS_SELL_FOUNDER.th ("การันตีโดยรางวัลมากมายในสิงคโปร์"), so this is existing
       // site vocabulary rather than newly invented phrasing.
       recognitions: "รางวัลการันตีคุณภาพ",
-      crossSell: "ทรีทเม้นท์อื่นๆ",
-      partConcern: "ทรีทเม้นท์นี้",
+      crossSell: "ทรีตเมนต์อื่นๆ",
+      partConcern: "ทรีตเมนต์นี้",
       partBrand: "เกี่ยวกับ บีชู เฮอร์เบิล",
     },
   },
@@ -290,7 +290,7 @@ export const NAV: Record<"en" | "th", NavEntry[]> = {
   th: [
     { label: "หน้าหลัก", href: "/th/home/" },
     {
-      label: "ทรีทเม้นท์",
+      label: "ทรีตเมนต์",
       children: [
         { label: "ผมร่วง", href: "/th/ซาลอน-คลินิกรักษาผมร่วง/" },
         { label: "ผมหงอก", href: "/th/ปิดผมหงอกวิธีธรรมชาติ/" },
@@ -314,8 +314,8 @@ export const NAV: Record<"en" | "th", NavEntry[]> = {
       label: "คำถามที่พบบ่อย (FAQS)",
       children: [
         { label: "FAQ", href: "/th/คำถามที่พบบ่อย/" },
-        { label: "ทรีทเม้นท์สมุนไพร VS การปลูกผม", href: "/th/สมุนไพร-vs-การปลูกผม/" },
-        { label: "ราคาการทำทรีทเม้นท์รักษาปัญหาผมร่วงในประเทศไทยเป็นอย่างไร?", href: "/th/ราคาการทำทรีทเม้นท์/" },
+        { label: "ทรีตเมนต์สมุนไพร VS การปลูกผม", href: "/th/สมุนไพร-vs-การปลูกผม/" },
+        { label: "ราคาการทำทรีตเมนต์รักษาปัญหาผมร่วงในประเทศไทยเป็นอย่างไร?", href: "/th/ราคาการทำทรีทเม้นท์/" },
       ],
     },
     { label: "บล็อก", href: "/th/category/บล็อก/" },

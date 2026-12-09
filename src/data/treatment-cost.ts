@@ -25,20 +25,20 @@ type PL = { en: string[]; th: string[] };
 export const COST_SEO = {
   title: {
     en: "What is the Hair Loss Treatment Cost in Thailand? Prices revealed - Bee Choo Herbal",
-    th: "ราคาการทำทรีทเม้นท์รักษาปัญหาผมร่วงในประเทศไทยเป็นอย่างไร? - Bee Choo Herbal",
+    th: "ราคาการทำทรีตเมนต์รักษาปัญหาผมร่วงในประเทศไทยเป็นอย่างไร? - Bee Choo Herbal",
   },
   description: {
     // ⚠ Composed — the live EN page has no meta description (verified null in source).
     en: "What does hair loss treatment cost in Thailand? See Bee Choo Herbal's real, transparent pricing — no hidden charges, based on hair length.",
     // Real Yoast description, verbatim — the one meta description across all 3 new pages that ports with zero edits.
-    th: "คุณเคยสังเกตไหมว่าคุณไม่สามารถหาราคาการทำทรีทเม้นท์รักษาปัญหาหนังศีรษะและเส้นผมผ่านทางเว็บไซต์ของคลินิกหรือซาลอนส่วนใหญ่ได้ และวีธีเดียวที่คุณสามารถทราบ",
+    th: "คุณเคยสังเกตไหมว่าคุณไม่สามารถหาราคาการทำทรีตเมนต์รักษาปัญหาหนังศีรษะและเส้นผมผ่านทางเว็บไซต์ของคลินิกหรือซาลอนส่วนใหญ่ได้ และวีธีเดียวที่คุณสามารถทราบ",
   },
 };
 
 export const COST_HERO: { heading: L } = {
   heading: {
     en: "What is the Hair Loss Treatment Cost in Thailand? Prices Revealed",
-    th: "ราคาการทำทรีทเม้นท์รักษาปัญหาผมร่วงในประเทศไทยเป็นอย่างไร?",
+    th: "ราคาการทำทรีตเมนต์รักษาปัญหาผมร่วงในประเทศไทยเป็นอย่างไร?",
   },
 };
 
@@ -48,13 +48,13 @@ export const COST_INTRO: { hook: L; transition: L } = {
     // page's next clause ("Who are the main hair loss treatment providers...")
     // set up the now-dropped competitor comparison and is dropped with it.
     en: "Do you find it common that many hair loss treatment salons/clinics are not listing their pricing structure online? Very often one has to visit to learn about the treatment prices.",
-    th: "คุณเคยสังเกตไหมว่าคุณไม่สามารถหาราคาการทำทรีทเม้นท์รักษาปัญหาหนังศีรษะและเส้นผมผ่านทางเว็บไซต์ของคลินิกหรือซาลอนส่วนใหญ่ได้ และวีธีเดียวที่คุณสามารถทราบถึงค่าทำทรีทเม้นท์คือคุณต้องไปที่ซาลอนหรือคลินิก",
+    th: "คุณเคยสังเกตไหมว่าคุณไม่สามารถหาราคาการทำทรีตเมนต์รักษาปัญหาหนังศีรษะและเส้นผมผ่านทางเว็บไซต์ของคลินิกหรือซาลอนส่วนใหญ่ได้ และวีธีเดียวที่คุณสามารถทราบถึงค่าทำทรีตเมนต์คือคุณต้องไปที่ซาลอนหรือคลินิก",
   },
   // ⚠ Composed, both languages — pivots into Bee Choo's own transparent pricing
   // instead of the dropped 2018 forum-research methodology. Flag for sign-off.
   transition: {
     en: "We believe pricing should be clear from the start — here is exactly what our treatment costs, no surprises.",
-    th: "เราเชื่อว่าราคาควรชัดเจนตั้งแต่แรก นี่คือราคาทรีทเม้นท์ของเราแบบตรงไปตรงมา ไม่มีค่าใช้จ่ายแอบแฝง",
+    th: "เราเชื่อว่าราคาควรชัดเจนตั้งแต่แรก นี่คือราคาทรีตเมนต์ของเราแบบตรงไปตรงมา ไม่มีค่าใช้จ่ายแอบแฝง",
   },
 };
 
@@ -76,9 +76,9 @@ export const HOW_IT_WORKS: { paragraphs: PL } = {
       "They use 100% natural herbs in our treatment and products to boost hair growth. This will allow you to enjoy a thicker head of hair again, without any invasive treatment. Since we utilise natural herbs, you will also not be loading a ton of chemicals onto your hair, which might eventually do more harm than good. Bee Choo's hair treatments are safe and effective, so there is no need to worry about any toxic chemicals coming into contact with your scalp. While you might be thinking that herbs often come with a strong, pungent smell, the hair products and treatments that we use do not come with any unpleasant smells. Some ancient herbs we use include Ginseng, Lingzhi, He Shou Wu and Ginger.",
     ],
     th: [
-      "ทรีทเม้นท์ของเราไม่ต้องฉีดยา ไม่ต้องทานยา และที่สำคัญคือ ไม่เจ็บ",
-      "เราใช้สมุนไพรธรรมชาติ 100% เพื่อส่งเสริมการเจริญเติบโคของเส้นผม และการทำทรีทเม้นท์กับเราสามารถช่วยทำให้ศีรษะของคุณกลับมามีผมดกดำได้เหมือนเดิมโดยไม่จำเป็นต้องใช้วิธีที่เป็นการรุกราน ทรีทเม้นท์ของเราไม่มีสารเคมี เพราะเราคำนึงถึงผลร้ายต่างๆที่จะตามมาเมื่อใช้เคมีผสม โดยคุณสามารถมั่นใจได้ว่า ทรีทเม้นท์ของเราปลอดภัยและเห็นผล",
-      "คุณอาจคิดว่าการใช้สมุนไพรมาทำเป็นส่วนประกอบของทรีทเม้นท์จะทำให้มีกลิ่นเหม็น หากคุณได้มาลองทำทรีทเม้นท์กับเรา คุณจะทราบว่าสมุนไพรหมักศีรษะและผลิตภัณฑ์ต่างๆของเราไม่มีกลิ่นเหม็น สมุนไพรโบรานที่เราใช้มีจินเส็ง หลินจือ และขิง",
+      "ทรีตเมนต์ของเราไม่ต้องฉีดยา ไม่ต้องทานยา และที่สำคัญคือ ไม่เจ็บ",
+      "เราใช้สมุนไพรธรรมชาติ 100% เพื่อส่งเสริมการเจริญเติบโคของเส้นผม และการทำทรีตเมนต์กับเราสามารถช่วยทำให้ศีรษะของคุณกลับมามีผมดกดำได้เหมือนเดิมโดยไม่จำเป็นต้องใช้วิธีที่เป็นการรุกราน ทรีตเมนต์ของเราไม่มีสารเคมี เพราะเราคำนึงถึงผลร้ายต่างๆที่จะตามมาเมื่อใช้เคมีผสม โดยคุณสามารถมั่นใจได้ว่า ทรีตเมนต์ของเราปลอดภัยและเห็นผล",
+      "คุณอาจคิดว่าการใช้สมุนไพรมาทำเป็นส่วนประกอบของทรีตเมนต์จะทำให้มีกลิ่นเหม็น หากคุณได้มาลองทำทรีตเมนต์กับเรา คุณจะทราบว่าสมุนไพรหมักศีรษะและผลิตภัณฑ์ต่างๆของเราไม่มีกลิ่นเหม็น สมุนไพรโบรานที่เราใช้มีจินเส็ง หลินจือ และขิง",
     ],
   },
 };
