@@ -250,6 +250,10 @@ const SKIP = [
   [/^bee choo thailand locations$/i, "outlet/phone chrome, superseded by <LocationsBand>"],
   [/^(tawanna, bangkapi outlet|siam square one \(floor 6\)|ratchada soi 7 lane 4|the master @ bts udomsuk)$/i, "individual outlet name, superseded by <LocationsBand>"],
   [/^tel: /i, "outlet phone number, superseded by <LocationsBand>"],
+  // Dandruff Benefits shampoo paragraph: product line-up updated and the TH reworded
+  // at Ryo's request (2026-12-09, Thai proofreading follow-up) — same claims, new copy.
+  [/^very often, dryness or dandruff is caused by the wrong choice of shampoo/i, "dandruff shampoo paragraph: product names updated to the current range (Ryo, 2026-12-09)"],
+  [/^ในหลายๆครั้งที่ความแห้ง/, "dandruff shampoo paragraph: reworded + current product range (Ryo, 2026-12-09)"],
 ];
 
 /**

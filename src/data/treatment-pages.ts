@@ -1082,7 +1082,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentPageContent> = {
           },
           {
             kind: "p",
-            text: "Very often, dryness or dandruff is caused by the wrong choice of shampoo. Bee Choo’s Purity Repair Shampoo, Purity Remove Shampoo and Purity Repair Conditioner is specially designed for our customers who have damaged hair and dandruff. In addition, Bee Choo has tonics catering specifically to dry & dandruff hair. Used in conjunction with our special herbal hair treatment, even the most persistent of dandruff problems can be treated in no time! Do not let dandruff embarrass you anymore, get rid of it today.",
+            text: "Very often, dryness or dandruff is caused by the wrong choice of shampoo. Bee Choo’s Recover Amino Shampoo, Essence Shampoo and Purity Repair Hair Conditioner are specially designed for our customers who have damaged hair and dandruff. In addition, Bee Choo has tonics catering specifically to dry & dandruff hair. Used in conjunction with our special herbal hair treatment, even the most persistent of dandruff problems can be treated in no time! Do not let dandruff embarrass you anymore, get rid of it today.",
           },
         ],
       },
@@ -1095,7 +1095,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentPageContent> = {
           },
           {
             kind: "p",
-            text: "ในหลายๆครั้งที่ความแห้ง และรังแคมีสาเหตุมาจากการเลือกใช้แชมพูที่ไม่เหมาะสม บีชู รีคัพเวอร์ อะมิโน แชมพู, เอสเซ้นส์ แชมพู และ เพียวริตี้ รีแพร์ แฮร์ คอนดิชันเนอร์ ผลิตภัณฑ์ของเรานั้นได้ถูกคิดค้นมาเพื่อลูกค้า ผู้ที่มีผมเสียและมีรังแค และยิ่งไปกว่านั้น บีชู ยังมีโทนิคสำหรับหนังศีรษะแห้งและมีรังแคโดยเฉพาะ เมื่อใช้ควบคู่กับการทำทรีตเมนต์สมุนไพรของเราแล้ว ปัญหารังแคของคุณจะได้รับการรักษาทันที! อย่าให้ปัญหารังแคมาสร้างความอับอายให้แก่คุณอีกเลย มาแก้ไขปัญหาด้วยกันวันนี้.",
+            text: "บ่อยครั้งที่หนังศีรษะแห้งและรังแคเกิดจากการเลือกใช้แชมพูที่ไม่เหมาะสม บีชูจึงคิดค้นผลิตภัณฑ์สำหรับผู้ที่มีผมเสียและมีรังแคโดยเฉพาะ ได้แก่ บีชู รีคัพเวอร์ อะมิโน แชมพู, เอสเซ้นส์ แชมพู และเพียวริตี้ รีแพร์ แฮร์ คอนดิชันเนอร์ นอกจากนี้ยังมีโทนิคสำหรับหนังศีรษะแห้งและมีรังแคโดยเฉพาะ เมื่อใช้ควบคู่กับทรีตเมนต์สมุนไพรของเรา แม้ปัญหารังแคที่ดื้อที่สุดก็แก้ไขได้ในเวลาไม่นาน อย่าปล่อยให้รังแคทำให้คุณเสียความมั่นใจอีกต่อไป มาแก้ปัญหาไปด้วยกันตั้งแต่วันนี้",
           },
         ],
       },
