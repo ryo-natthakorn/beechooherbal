@@ -113,7 +113,7 @@ export const EVENTS_HERO = {
  * Spread into PAIRS in src/i18n/pairs.ts so hreflang and the language switcher work
  * on every post with no per-page wiring.
  *
- * 15 pairs. The three EN-only posts (saimai-krungthepkreetha, ratchada,
+ * 16 pairs. The three EN-only posts (saimai-krungthepkreetha, ratchada,
  * kallapaphruk) are deliberately absent — a page with no twin must emit NO hreflang
  * cluster, which is exactly what getPair() returning undefined produces.
  *
@@ -130,6 +130,9 @@ export const EVENT_PAIRS: { key: string; en: string; th: string }[] = [
   { key: "surat-thani", en: "/grand-opening-of-new-outlet-bee-choo-surat-thani/", th: "/grand-opening-บีชู-สุราษฎร์ธานี-ในวั/" },
   { key: "korat", en: "/grand-opening-of-new-outlet-bee-choo-korat/", th: "/grand-opening-บีชู-สาขาโคราช-ในวันที/" },
   { key: "suksawat", en: "/soft-opening-of-new-outlet-bee-choo-suksawat/", th: "/soft-opening-บช-สาขาสขสวสดในวนท-19-กนย/" },
+  // First post-cutover post (2026-12-09): authored here, never on WordPress, so there
+  // was no legacy slug to preserve — both follow the established grand-opening pattern.
+  { key: "nakhon-sawan", en: "/grand-opening-of-new-outlet-bee-choo-nakhon-sawan/", th: "/grand-opening-บีชู-สาขานครสวรรค์/" },
   { key: "ayutthaya", en: "/grand-opening-of-new-outlet-bee-choo-ayutthaya/", th: "/grand-opening-บีชู-สาขาอยุธยา-ในวันท/" },
   // NOTE the Thai slug below says ประเวศ (Prawet) but the post is CHATUCHAK. Correct as written.
   { key: "chatuchak", en: "/grand-opening-of-new-outlet-bee-choo-chatuchak/", th: "/grand-opening-บช-สาขาประเวศ-7-กรกฎาคม-2567-2/" },

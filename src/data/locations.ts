@@ -357,6 +357,33 @@ export const OUTLETS: Outlet[] = [
     mapsQuery: "Bee Choo Ayutthaya - บีชู อยุธยา",
     mapsUrl: "https://maps.app.goo.gl/Lq94hu8NADGU2B7ZA",
   },
+  {
+    // Outlet #18, added 2026-12-09 — the first outlet added AFTER the WordPress cutover,
+    // so there is no legacy Locations page to transcribe from. Sources, all first-party:
+    //   - address: Bee Choo's own announcement copy (supplied by Ryo, 2026-12-09) —
+    //     99/1 Moo 8, Phrom Nimit Rd, Wat Sai, Mueang Nakhon Sawan 60000, at the
+    //     entrance to Supalai Pride Nakhon Sawan. `area` is therefore the STATED
+    //     address's district, not a reverse geocode like the other 17.
+    //   - phone + hours: the branch's own Google listing AND Bee Choo Origin Thailand's
+    //     Facebook post ("Open 9:00 – 20:00, รับลูกค้าคนสุดท้าย 19.30") agree.
+    //   - coords/mapsQuery: the place link Ryo supplied (share.google -> Google place
+    //     /g/11p36s_n87, CID 0x87527a14db69306c), read from `!3d`/`!4d`, never `@`.
+    slug: "nakhon-sawan",
+    name: "Nakhon Sawan",
+    nameTh: "สาขานครสวรรค์",
+    region: "upcountry",
+    area: { en: "Mueang Nakhon Sawan, Nakhon Sawan", th: "เมืองนครสวรรค์ นครสวรรค์" },
+    phoneDisplay: "063-641-4692",
+    phoneHref: "+66636414692",
+    hours: {
+      en: ["Everyday: 9am–8pm (last walk-in 7:30pm)"],
+      th: ["ทุกวัน: 9.00 – 20.00 น. (รับลูกค้าคนสุดท้าย 19.30 น.)"],
+    },
+    coords: { lat: 15.721565, lng: 100.1013232 },
+    mapsQuery: "Bee Choo Nakhon Sawan - บีชู นครสวรรค์",
+    mapsUrl:
+      "https://www.google.com/maps/place/Bee+Choo+Nakhon+Sawan+-+%E0%B8%9A%E0%B8%B5%E0%B8%8A%E0%B8%B9+%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%AA%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%84%E0%B9%8C/data=!4m2!3m1!1s0x30e04fe16f6642b7:0x87527a14db69306c",
+  },
 ];
 // ---------------------------------------------------------------------------------
 // Source place links for `coords` / `mapsQuery` (Ryo, 2026-09-04). Re-resolve these to
@@ -378,3 +405,5 @@ export const OUTLETS: Outlet[] = [
 //   surat-thani    https://maps.app.goo.gl/1V5eZeAkuJcBuHij8
 //   chiang-mai     https://maps.app.goo.gl/j2PtvWVB8nJHjeYM7
 //   ayutthaya      https://maps.app.goo.gl/Lq94hu8NADGU2B7ZA
+//   nakhon-sawan   https://share.google/2nrv5WasNw1gC1jd2  (Ryo, 2026-12-09; no maps.app.goo.gl
+//                  link — resolves to Google place CID 0x87527a14db69306c, used for mapsUrl)

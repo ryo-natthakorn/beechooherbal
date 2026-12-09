@@ -56,8 +56,8 @@ export const HOME = {
 
   trust: {
     p1: {
-      en: "Bee Choo Origin is the largest scalp/hair loss treatment clinic specialising in the treatment of hair loss, dandruff, oily itchy scalp and other hair issues. There are 21 outlets in Singapore, 68 outlets in Malaysia with more than 170 outlets across Asia Pacific. The Group has expanded into Bangkok, and Bee Choo Thailand now has 17 outlets. Annually, we serve millions of happy customers with effective and proven results.",
-      th: "บีชู ออริจิน เป็นทรีตเมนต์ซาลอนและคลินิกรักษาผมร่วงที่ใหญ่ที่สุด พวกเรามีความเชี่ยวชาญด้านการรักษาผมร่วง รักษาผมบาง รังแค หนังศีรษะมัน และปัญหาอื่นๆเกี่ยวกับเส้นผม พวกเรามีสาขาในสิงคโปร์จำนวน 21 สาขา ในมาเลเซียจำนวน 68 สาขา และมากกว่า 170 สาขาในภูมิภาคเอเชียแปซิฟิก ซึ่งตอนนี้พวกเราได้ขยายสาขามายังกรุงเทพฯ ประเทศไทย และมีทั้งหมด 17 สาขาแล้ว พวกเรามีความภาคภูมิใจที่ได้ทำให้ลูกค้าพึงพอใจในผลลัพธ์เป็นอย่างมากที่สุด",
+      en: "Bee Choo Origin is the largest scalp/hair loss treatment clinic specialising in the treatment of hair loss, dandruff, oily itchy scalp and other hair issues. There are 21 outlets in Singapore, 68 outlets in Malaysia with more than 170 outlets across Asia Pacific. The Group has expanded into Bangkok, and Bee Choo Thailand now has 18 outlets. Annually, we serve millions of happy customers with effective and proven results.",
+      th: "บีชู ออริจิน เป็นทรีตเมนต์ซาลอนและคลินิกรักษาผมร่วงที่ใหญ่ที่สุด พวกเรามีความเชี่ยวชาญด้านการรักษาผมร่วง รักษาผมบาง รังแค หนังศีรษะมัน และปัญหาอื่นๆเกี่ยวกับเส้นผม พวกเรามีสาขาในสิงคโปร์จำนวน 21 สาขา ในมาเลเซียจำนวน 68 สาขา และมากกว่า 170 สาขาในภูมิภาคเอเชียแปซิฟิก ซึ่งตอนนี้พวกเราได้ขยายสาขามายังกรุงเทพฯ ประเทศไทย และมีทั้งหมด 18 สาขาแล้ว พวกเรามีความภาคภูมิใจที่ได้ทำให้ลูกค้าพึงพอใจในผลลัพธ์เป็นอย่างมากที่สุด",
     } as L,
     // The second paragraph embeds two Business Times archive links. Stored structurally
     // (never flattened / never set:html) so the component renders real <a> elements and
@@ -92,7 +92,7 @@ export const HOME = {
       { value: 21, suffix: "", label: { en: "Outlets in Singapore", th: "สาขาในสิงคโปร์" } as L },
       { value: 68, suffix: "", label: { en: "Outlets in Malaysia", th: "สาขาในมาเลเซีย" } as L },
       { value: 170, suffix: "+", label: { en: "Outlets across Asia Pacific", th: "สาขาทั่วเอเชียแปซิฟิก" } as L },
-      { value: 17, suffix: "", label: { en: "Outlets in Thailand", th: "สาขาในประเทศไทย" } as L },
+      { value: 18, suffix: "", label: { en: "Outlets in Thailand", th: "สาขาในประเทศไทย" } as L },
     ],
   },
 
