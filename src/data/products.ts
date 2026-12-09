@@ -443,6 +443,13 @@ export const PRODUCTS_CTA = {
 // /wp-content/uploads/2025/09/ (treatment-pages.ts had flagged this asset as "not yet
 // sourced/wired"; now downloaded and available for reuse there too).
 export const LOCATIONS_BANNER = {
+  // HIDDEN 2026-12-09 (Ryo + team): the graphic still says "17 branches" and has no
+  // Nakhon Sawan card. The designer's new artwork already says 19, counting Hua Hin,
+  // which has not opened yet, so there is no correct graphic to show today.
+  // When Hua Hin opens: drop the new 19-branch files in as locations-banner-{en,th}.jpg
+  // and set this back to true. Only the image is hidden; the "find a branch" button stays.
+  // Read by both LocationsBand.astro and ProductsPage.astro.
+  show: false,
   image: { en: locationsBannerEn, th: locationsBannerTh },
   alt: {
     en: "Map of Bee Choo Herbal branches across Thailand",
