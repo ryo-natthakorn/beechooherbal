@@ -13,8 +13,6 @@ gallery:
     alt: 'Shopfront of Bee Choo Nakhon Sawan'
   - src: '../../../assets/images/events/nakhon-sawan/03-salon-floor.jpg'
     alt: 'Treatment area inside Bee Choo Nakhon Sawan'
-  - src: '../../../assets/images/events/nakhon-sawan/04-treatment.jpg'
-    alt: 'A customer receiving a herbal treatment at Bee Choo Nakhon Sawan'
   - src: '../../../assets/images/events/nakhon-sawan/05-wash-room.jpg'
     alt: 'Hair-wash room at Bee Choo Nakhon Sawan'
   - src: '../../../assets/images/events/nakhon-sawan/07-wash-beds.jpg'
