@@ -49,9 +49,12 @@ complex logic — just pages, images, text, and contact/booking CTAs.
 
 ## 2. Business Context
 
-- **Brand:** Bee Choo Herbal / Bee Choo Origin (Bangkok). 17 outlets in Thailand as of the
-  Ayutthaya opening (2026-08-20) — see `src/data/locations.ts`; treat this count as live,
-  not the "16... by end 2025" figure this line previously carried.
+- **Brand:** Bee Choo Herbal / Bee Choo Origin (Bangkok). 18 outlets in Thailand as of the
+  Nakhon Sawan opening (grand opening 2026-12-12) — see `src/data/locations.ts`; treat this
+  count as live. Adding an outlet touches: `locations.ts`, the 3 counts in `home.ts`
+  (`trust.p1` EN/TH + the stat), a post in `src/content/events/{en,th}/` + `EVENT_PAIRS`,
+  and — outside the repo — the Google **My Maps** embed (`mid=1877_7x9CBuDCk-…`) and the
+  `locations-banner-{en,th}.jpg` graphic, neither of which code can update.
 - **Audience:** People in Thailand with hair loss, grey hair, oily/itchy scalp, dandruff,
   damaged hair, scalp infections, postpartum hair loss.
 - **Key actions a visitor should take:** Call, message on Facebook, add on LINE, or

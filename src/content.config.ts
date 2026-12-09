@@ -68,14 +68,19 @@ const events = defineCollection({
       videos: z.array(z.string()).default([]),
       /** Slug into OUTLETS in src/data/locations.ts, when the post announces a branch. */
       outlet: z.string().optional(),
-      /** Provenance — the WP REST post id in inventory/rest-posts.json. */
-      wpId: z.number(),
+      /**
+       * Provenance — the WP REST post id in inventory/rest-posts.json. Optional since
+       * the 2026-09-08 cutover: posts written after it (Nakhon Sawan, Dec 2026 onward)
+       * are authored here, never existed on WordPress, and have no id to record.
+       */
+      wpId: z.number().optional(),
       /**
        * Legacy category term ids, recorded as found. The 2023-2025 grand openings
        * carry BOTH the blog and events terms ([1,16] EN / [9,17] TH), which is why
-       * WordPress badges them "BLOG". The rebuild files them as events only.
+       * WordPress badges them "BLOG". The rebuild files them as events only. Empty
+       * for post-cutover posts (see wpId).
        */
-      wpCategories: z.array(z.number()),
+      wpCategories: z.array(z.number()).default([]),
     }),
 });
 
