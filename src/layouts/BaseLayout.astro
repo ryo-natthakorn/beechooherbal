@@ -62,9 +62,9 @@ const fontClass = lang === "th" ? "font-thai" : "font-sans";
       <slot />
     </div>
     <Footer {lang} />
-    {/* Outside-Thailand pop-up (src/data/region.ts). English pages only for now —
-        Ryo's call 2026-12-14; Thai pages unchanged. */}
-    {lang === "en" && <RegionNotice />}
+    {/* Outside-Thailand pop-up (src/data/region.ts). Same English pop-up on BOTH the
+        English and Thai pages — Ryo's call 2026-12-14. */}
+    <RegionNotice />
     <MetaPixel part="body" />
   </body>
 </html>

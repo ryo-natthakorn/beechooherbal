@@ -1,5 +1,9 @@
 ---
 // src/components/RegionNotice.astro
+// Shown on English AND Thai pages, always in English (Ryo, 2026-12-14): lang="en" and
+// font-sans keep it reading the same on /th/ pages, whose body font is Thai. The
+// choice is one localStorage key on one origin, so it carries across both languages.
+//
 // Pop-up for visitors whose location is OUTSIDE Thailand: "Bee Choo Herbal Thailand
 // Official Website", one button to Bee Choo Global, one to stay. Modelled on the Tocco
 // Toscano store-switch pop-up the client pointed to. It never names the visitor's
@@ -25,11 +29,12 @@ const t = REGION_COPY.en;
 
 <dialog
   id="region-notice"
+  lang="en"
   aria-labelledby="region-notice-heading"
   data-home={HOME_COUNTRY}
   data-key={REGION_CHOICE_KEY}
   data-days={REGION_CHOICE_DAYS}
-  class="m-auto w-11/12 max-w-lg rounded-2xl border border-line bg-surface p-0 text-text shadow-soft-lg backdrop:bg-text/50"
+  class="m-auto w-11/12 max-w-lg rounded-2xl font-sans border border-line bg-surface p-0 text-text shadow-soft-lg backdrop:bg-text/50"
 >
   <div class="relative px-4 pt-14 pb-6 text-center sm:px-8">
     <button

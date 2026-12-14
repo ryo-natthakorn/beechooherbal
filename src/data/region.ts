@@ -1,8 +1,7 @@
 // src/data/region.ts
 // Pop-up shown to visitors whose location is outside Thailand, saying this is the
-// official Thailand site. Requested by the client 2026-12-14; approved by Ryo for the
-// ENGLISH pages only for now (Thai pages untouched until he says otherwise — see
-// BaseLayout, which mounts RegionNotice on lang "en"). Ryo 2026-12-14: no top bar —
+// official Thailand site. Requested by the client 2026-12-14. Ryo: the same English
+// pop-up on both the English and Thai pages (BaseLayout mounts it on every page). Ryo 2026-12-14: no top bar —
 // everything lives in the pop-up — and no country name or flag in it.
 //
 // Copy approved by Ryo 2026-12-14 (newly composed chrome, not legacy copy).
