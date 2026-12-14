@@ -20,7 +20,12 @@ export const REGION_CHOICE_DAYS = 30;
 export const REGION_COPY = {
   en: {
     heading: "Bee Choo Herbal Thailand Official Website",
-    body: "It looks like you're visiting from outside Thailand. This site serves customers in Thailand. For other countries, please visit Bee Choo Global.",
+    // One line each, in this order (Ryo, 2026-12-14).
+    bodyLines: [
+      "It looks like you're visiting from outside Thailand.",
+      "This site serves customers in Thailand.",
+      "For other countries, please visit Bee Choo Global.",
+    ],
     goGlobal: "Go to Bee Choo Global",
     stay: "Stay on the Thailand site",
     close: "Close",

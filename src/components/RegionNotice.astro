@@ -43,7 +43,9 @@ const t = REGION_COPY.en;
       </svg>
     </button>
     <h2 id="region-notice-heading" class="mt-2 px-6 font-serif text-xl font-bold text-action">{t.heading}</h2>
-    <p class="mt-3 text-sm leading-relaxed text-text-muted">{t.body}</p>
+    <p class="mt-3 text-sm leading-relaxed text-text-muted">
+      {t.bodyLines.map((line) => <span class="block">{line}</span>)}
+    </p>
     <div class="mt-6 flex flex-col items-center gap-3">
       <a
         href={GLOBAL_SITE_URL}
