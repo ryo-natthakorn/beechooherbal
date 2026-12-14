@@ -55,6 +55,13 @@
      stay on a single line in the mobile 2-col stat grid instead of an arbitrary value. */
   --text-2xs: 0.65rem;
 
+  /* Outside-Thailand pop-up title (RegionNotice.astro). Ryo 2026-12-14: the title
+     "Bee Choo Herbal Thailand Official Website" stays on ONE line at every width, so
+     it scales with the viewport instead of wrapping (fits a 360px phone). */
+  --text-dialog-title: clamp(0.7rem, 3.4vw, 1.125rem); /* sized for flag + title on a 320px phone */
+  /* Its three body sentences, one visual line each (same reason). */
+  --text-dialog-body: clamp(0.7rem, 3.2vw, 0.875rem);
+
   /* Subtle neutral elevation for menus and raised surfaces. */
   --shadow-soft: 0 3px 12px rgb(41 45 41 / 0.04), 0 1px 2px rgb(41 45 41 / 0.03);
   --shadow-soft-lg: 0 8px 24px rgb(41 45 41 / 0.06), 0 2px 4px rgb(41 45 41 / 0.03);
