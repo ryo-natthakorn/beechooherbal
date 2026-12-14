@@ -1,0 +1,151 @@
+---
+// src/components/RegionNotice.astro
+// Pop-up for visitors whose location is OUTSIDE Thailand: "this site is for Bee Choo
+// Herbal Thailand only", one button to the global site, one to stay. Modelled on the
+// Tocco Toscano store-switch pop-up the client pointed to.
+//
+// GEO METHOD: the site is static on Cloudflare Pages, so there is no server code per
+// request. Every Cloudflare-proxied host (beechooherbal.com and *.pages.dev previews)
+// answers `/cdn-cgi/trace` itself with a `loc=XX` line — the visitor's country from
+// Cloudflare's own IP geolocation. Same origin, no third-party service, no API key,
+// nothing sent anywhere new. If the lookup fails (e.g. `astro dev`), no pop-up shows:
+// a Thai visitor must never be told they are abroad because a request failed.
+//
+// - Shown at most once per choice: the choice is kept in localStorage for
+//   REGION_CHOICE_DAYS, so it does not reappear on every page.
+// - Never shown to crawlers (UA check), so Google indexes the page, not a modal.
+// - TEST from Thailand: add `?geo=SG` (any 2-letter code) to a URL. It forces that
+//   country and ignores a stored choice; `?geo=TH` shows that Thai visitors see nothing.
+// - The <dialog> ships closed and empty of geo text, so no-JS visitors see nothing.
+import { GLOBAL_SITE_URL, HOME_COUNTRY, REGION_CHOICE_DAYS, REGION_CHOICE_KEY, REGION_COPY } from "../data/region";
+
+const t = REGION_COPY.en;
+---
+
+<dialog
+  id="region-notice"
+  aria-labelledby="region-notice-heading"
+  data-home={HOME_COUNTRY}
+  data-key={REGION_CHOICE_KEY}
+  data-days={REGION_CHOICE_DAYS}
+  data-heading={t.noticeHeading}
+  data-heading-fallback={t.noticeHeadingFallback}
+  class="m-auto w-11/12 max-w-md rounded-2xl border border-line bg-surface p-0 text-text shadow-soft-lg backdrop:bg-text/50"
+>
+  <div class="relative px-6 pt-8 pb-6 text-center sm:px-8">
+    <button
+      type="button"
+      data-region-stay
+      class="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full text-text-muted transition-colors duration-200 hover:bg-action/10 hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    >
+      <span class="sr-only">{t.close}</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <p data-region-flag aria-hidden="true" class="text-4xl leading-none"></p>
+    <h2 id="region-notice-heading" class="mt-3 font-serif text-xl font-bold text-action"></h2>
+    <p class="mt-3 text-sm leading-relaxed text-text-muted">{t.noticeBody}</p>
+    <div class="mt-6 flex flex-col items-center gap-3">
+      <a
+        href={GLOBAL_SITE_URL}
+        data-region-global
+        class="btn-tactile flex min-h-11 w-full items-center justify-center rounded-full bg-action px-6 font-bold text-on-action hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >{t.goGlobal}</a
+      >
+      <button
+        type="button"
+        data-region-stay
+        class="min-h-11 px-4 text-sm font-bold text-action underline decoration-accent decoration-2 underline-offset-4 hover:text-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        {t.stay}
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const BOT_PATTERN =
+    /bot|crawl|spider|slurp|facebookexternalhit|bingpreview|whatsapp|telegrambot|discordbot|linkedinbot|pinterest|semrush|ahrefs|lighthouse|headless/i;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
+  function readChoice(key: string, days: number): string | null {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const saved = JSON.parse(raw) as { choice?: string; at?: number };
+      if (!saved.choice || typeof saved.at !== "number") return null;
+      return Date.now() - saved.at < days * DAY_MS ? saved.choice : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveChoice(key: string, choice: "stay" | "global") {
+    try {
+      localStorage.setItem(key, JSON.stringify({ choice, at: Date.now() }));
+    } catch {
+      // Private mode / storage blocked: the pop-up may reappear, nothing breaks.
+    }
+  }
+
+  async function lookupCountry(): Promise<string | null> {
+    try {
+      const res = await fetch("/cdn-cgi/trace", { cache: "no-store" });
+      if (!res.ok) return null;
+      const match = (await res.text()).match(/^loc=([A-Z]{2})$/m);
+      return match ? match[1] : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function flagEmoji(code: string): string {
+    return String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+  }
+
+  function countryName(code: string): string | null {
+    try {
+      const name = new Intl.DisplayNames(["en"], { type: "region" }).of(code);
+      return name && name !== code ? name : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function init() {
+    const dialog = document.getElementById("region-notice") as HTMLDialogElement | null;
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    if (BOT_PATTERN.test(navigator.userAgent) || navigator.webdriver) return;
+
+    const { home = "TH", key = "", days = "30", heading = "", headingFallback = "" } = dialog.dataset;
+    const forced = new URLSearchParams(location.search).get("geo")?.toUpperCase() ?? null;
+    const forcedValid = forced && /^[A-Z]{2}$/.test(forced) ? forced : null;
+
+    if (!forcedValid && readChoice(key, Number(days))) return;
+
+    const country = forcedValid ?? (await lookupCountry());
+    // XX = unknown, T1 = Tor: not a real country, so no claim about location.
+    if (!country || country === home || country === "XX" || country === "T1") return;
+
+    const name = countryName(country);
+    const headingEl = dialog.querySelector("#region-notice-heading");
+    if (headingEl) headingEl.textContent = name ? heading.replace("{country}", name) : headingFallback;
+    const flagEl = dialog.querySelector("[data-region-flag]");
+    if (flagEl && name) flagEl.textContent = flagEmoji(country);
+
+    dialog.querySelectorAll("[data-region-stay]").forEach((el) =>
+      el.addEventListener("click", () => {
+        saveChoice(key, "stay");
+        dialog.close();
+      }),
+    );
+    dialog.querySelector("[data-region-global]")?.addEventListener("click", () => saveChoice(key, "global"));
+    // Esc counts as "stay" so it does not come back on the next page.
+    dialog.addEventListener("cancel", () => saveChoice(key, "stay"));
+
+    dialog.showModal();
+  }
+
+  init();
+</script>

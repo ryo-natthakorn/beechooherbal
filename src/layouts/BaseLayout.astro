@@ -10,6 +10,8 @@ import SEOHead from "../components/SEOHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import MetaPixel from "../components/MetaPixel.astro";
+import OfficialBar from "../components/OfficialBar.astro";
+import RegionNotice from "../components/RegionNotice.astro";
 import { UI } from "../i18n/ui";
 // Preload the heading webfont the LCP <h1> renders in (Lora 700 on EN pages,
 // Noto Serif Thai 700 on TH) so the largest text never waits on font discovery.
@@ -56,11 +58,15 @@ const fontClass = lang === "th" ? "font-thai" : "font-sans";
     >
       {ui.misc.skipToContent}
     </a>
+    {/* "Official Thailand site" bar + outside-Thailand pop-up (src/data/region.ts).
+        English pages only for now — Ryo's call 2026-12-14; Thai pages unchanged. */}
+    {lang === "en" && <OfficialBar />}
     <Header {lang} overlay={headerOverlay} />
     <div>
       <slot />
     </div>
     <Footer {lang} />
+    {lang === "en" && <RegionNotice />}
     <MetaPixel part="body" />
   </body>
 </html>
