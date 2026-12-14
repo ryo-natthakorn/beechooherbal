@@ -29,9 +29,9 @@ const t = REGION_COPY.en;
   data-home={HOME_COUNTRY}
   data-key={REGION_CHOICE_KEY}
   data-days={REGION_CHOICE_DAYS}
-  class="m-auto w-11/12 max-w-md rounded-2xl border border-line bg-surface p-0 text-text shadow-soft-lg backdrop:bg-text/50"
+  class="m-auto w-11/12 max-w-lg rounded-2xl border border-line bg-surface p-0 text-text shadow-soft-lg backdrop:bg-text/50"
 >
-  <div class="relative px-6 pt-8 pb-6 text-center sm:px-8">
+  <div class="relative px-4 pt-14 pb-6 text-center sm:px-8">
     <button
       type="button"
       data-region-stay
@@ -42,9 +42,9 @@ const t = REGION_COPY.en;
         <path d="M6 6l12 12M18 6 6 18" />
       </svg>
     </button>
-    <h2 id="region-notice-heading" class="mt-2 px-6 font-serif text-xl font-bold text-action">{t.heading}</h2>
-    <p class="mt-3 text-sm leading-relaxed text-text-muted">
-      {t.bodyLines.map((line) => <span class="block">{line}</span>)}
+    <h2 id="region-notice-heading" class="font-serif text-dialog-title font-bold whitespace-nowrap text-action">{t.heading}</h2>
+    <p class="mt-3 text-dialog-body leading-relaxed text-text-muted">
+      {t.bodyLines.map((line) => <span class="block whitespace-nowrap">{line}</span>)}
     </p>
     <div class="mt-6 flex flex-col items-center gap-3">
       <a
