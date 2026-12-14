@@ -1,8 +1,9 @@
 ---
 // src/components/RegionNotice.astro
-// Pop-up for visitors whose location is OUTSIDE Thailand: "this site is for Bee Choo
-// Herbal Thailand only", one button to the global site, one to stay. Modelled on the
-// Tocco Toscano store-switch pop-up the client pointed to.
+// Pop-up for visitors whose location is OUTSIDE Thailand: "Bee Choo Herbal Thailand
+// Official Website", one button to Bee Choo Global, one to stay. Modelled on the Tocco
+// Toscano store-switch pop-up the client pointed to. It never names the visitor's
+// country (Ryo, 2026-12-14) — the country is only used to decide who sees it.
 //
 // GEO METHOD: the site is static on Cloudflare Pages, so there is no server code per
 // request. Every Cloudflare-proxied host (beechooherbal.com and *.pages.dev previews)
@@ -16,7 +17,7 @@
 // - Never shown to crawlers (UA check), so Google indexes the page, not a modal.
 // - TEST from Thailand: add `?geo=SG` (any 2-letter code) to a URL. It forces that
 //   country and ignores a stored choice; `?geo=TH` shows that Thai visitors see nothing.
-// - The <dialog> ships closed and empty of geo text, so no-JS visitors see nothing.
+// - The <dialog> ships closed, so no-JS visitors and crawlers see nothing.
 import { GLOBAL_SITE_URL, HOME_COUNTRY, REGION_CHOICE_DAYS, REGION_CHOICE_KEY, REGION_COPY } from "../data/region";
 
 const t = REGION_COPY.en;
@@ -28,8 +29,6 @@ const t = REGION_COPY.en;
   data-home={HOME_COUNTRY}
   data-key={REGION_CHOICE_KEY}
   data-days={REGION_CHOICE_DAYS}
-  data-heading={t.noticeHeading}
-  data-heading-fallback={t.noticeHeadingFallback}
   class="m-auto w-11/12 max-w-md rounded-2xl border border-line bg-surface p-0 text-text shadow-soft-lg backdrop:bg-text/50"
 >
   <div class="relative px-6 pt-8 pb-6 text-center sm:px-8">
@@ -43,9 +42,8 @@ const t = REGION_COPY.en;
         <path d="M6 6l12 12M18 6 6 18" />
       </svg>
     </button>
-    <p data-region-flag aria-hidden="true" class="text-4xl leading-none"></p>
-    <h2 id="region-notice-heading" class="mt-3 font-serif text-xl font-bold text-action"></h2>
-    <p class="mt-3 text-sm leading-relaxed text-text-muted">{t.noticeBody}</p>
+    <h2 id="region-notice-heading" class="mt-2 px-6 font-serif text-xl font-bold text-action">{t.heading}</h2>
+    <p class="mt-3 text-sm leading-relaxed text-text-muted">{t.body}</p>
     <div class="mt-6 flex flex-col items-center gap-3">
       <a
         href={GLOBAL_SITE_URL}
@@ -100,25 +98,12 @@ const t = REGION_COPY.en;
     }
   }
 
-  function flagEmoji(code: string): string {
-    return String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
-  }
-
-  function countryName(code: string): string | null {
-    try {
-      const name = new Intl.DisplayNames(["en"], { type: "region" }).of(code);
-      return name && name !== code ? name : null;
-    } catch {
-      return null;
-    }
-  }
-
   async function init() {
     const dialog = document.getElementById("region-notice") as HTMLDialogElement | null;
     if (!dialog || typeof dialog.showModal !== "function") return;
     if (BOT_PATTERN.test(navigator.userAgent) || navigator.webdriver) return;
 
-    const { home = "TH", key = "", days = "30", heading = "", headingFallback = "" } = dialog.dataset;
+    const { home = "TH", key = "", days = "30" } = dialog.dataset;
     const forced = new URLSearchParams(location.search).get("geo")?.toUpperCase() ?? null;
     const forcedValid = forced && /^[A-Z]{2}$/.test(forced) ? forced : null;
 
@@ -127,12 +112,6 @@ const t = REGION_COPY.en;
     const country = forcedValid ?? (await lookupCountry());
     // XX = unknown, T1 = Tor: not a real country, so no claim about location.
     if (!country || country === home || country === "XX" || country === "T1") return;
-
-    const name = countryName(country);
-    const headingEl = dialog.querySelector("#region-notice-heading");
-    if (headingEl) headingEl.textContent = name ? heading.replace("{country}", name) : headingFallback;
-    const flagEl = dialog.querySelector("[data-region-flag]");
-    if (flagEl && name) flagEl.textContent = flagEmoji(country);
 
     dialog.querySelectorAll("[data-region-stay]").forEach((el) =>
       el.addEventListener("click", () => {
