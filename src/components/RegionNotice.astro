@@ -2,7 +2,7 @@
 // src/components/RegionNotice.astro
 // Shown on English AND Thai pages, always in English (Ryo, 2026-12-14): lang="en" and
 // font-sans keep it reading the same on /th/ pages, whose body font is Thai. The
-// choice is one localStorage key on one origin, so it carries across both languages.
+// choice is one sessionStorage key on one origin, so it carries across both languages.
 //
 // Pop-up for visitors whose location is OUTSIDE Thailand: "Bee Choo Herbal Thailand
 // Official Website", one button to Bee Choo Global, one to stay. Modelled on the Tocco
@@ -16,13 +16,13 @@
 // nothing sent anywhere new. If the lookup fails (e.g. `astro dev`), no pop-up shows:
 // a Thai visitor must never be told they are abroad because a request failed.
 //
-// - Shown at most once per choice: the choice is kept in localStorage for
-//   REGION_CHOICE_DAYS, so it does not reappear on every page.
+// - Shown once per visit: closing it keeps it away while the visitor browses (in that
+//   tab); a new visit (new tab or window) shows it again.
 // - Never shown to crawlers (UA check), so Google indexes the page, not a modal.
 // - TEST from Thailand: add `?geo=SG` (any 2-letter code) to a URL. It forces that
 //   country and ignores a stored choice; `?geo=TH` shows that Thai visitors see nothing.
 // - The <dialog> ships closed, so no-JS visitors and crawlers see nothing.
-import { GLOBAL_SITE_URL, HOME_COUNTRY, REGION_CHOICE_DAYS, REGION_CHOICE_KEY, REGION_COPY } from "../data/region";
+import { GLOBAL_SITE_URL, HOME_COUNTRY, REGION_CHOICE_KEY, REGION_COPY } from "../data/region";
 
 const t = REGION_COPY.en;
 ---
@@ -33,7 +33,6 @@ const t = REGION_COPY.en;
   aria-labelledby="region-notice-heading"
   data-home={HOME_COUNTRY}
   data-key={REGION_CHOICE_KEY}
-  data-days={REGION_CHOICE_DAYS}
   class="m-auto w-11/12 max-w-lg rounded-2xl font-sans border border-line bg-surface p-0 text-text shadow-soft-lg backdrop:bg-text/50"
 >
   <div class="relative px-4 pt-14 pb-6 text-center sm:px-8">
@@ -82,15 +81,13 @@ const t = REGION_COPY.en;
 <script>
   const BOT_PATTERN =
     /bot|crawl|spider|slurp|facebookexternalhit|bingpreview|whatsapp|telegrambot|discordbot|linkedinbot|pinterest|semrush|ahrefs|lighthouse|headless/i;
-  const DAY_MS = 24 * 60 * 60 * 1000;
-
-  function readChoice(key: string, days: number): string | null {
+  // ONE showing per visit (Ryo, 2026-12-14): the choice lives in sessionStorage, which
+  // the browser clears when the tab or window is closed. Closing the pop-up keeps it
+  // away while the visitor browses; the next visit shows it again. The 30-day
+  // localStorage memory it replaced is removed so it can't keep hiding the pop-up.
+  function readChoice(key: string): string | null {
     try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return null;
-      const saved = JSON.parse(raw) as { choice?: string; at?: number };
-      if (!saved.choice || typeof saved.at !== "number") return null;
-      return Date.now() - saved.at < days * DAY_MS ? saved.choice : null;
+      return sessionStorage.getItem(key);
     } catch {
       return null;
     }
@@ -98,9 +95,17 @@ const t = REGION_COPY.en;
 
   function saveChoice(key: string, choice: "stay" | "global") {
     try {
-      localStorage.setItem(key, JSON.stringify({ choice, at: Date.now() }));
+      sessionStorage.setItem(key, choice);
     } catch {
-      // Private mode / storage blocked: the pop-up may reappear, nothing breaks.
+      // Storage blocked: the pop-up may reappear on the next page, nothing breaks.
+    }
+  }
+
+  function clearOldChoice(key: string) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // nothing to clear
     }
   }
 
@@ -120,11 +125,12 @@ const t = REGION_COPY.en;
     if (!dialog || typeof dialog.showModal !== "function") return;
     if (BOT_PATTERN.test(navigator.userAgent) || navigator.webdriver) return;
 
-    const { home = "TH", key = "", days = "30" } = dialog.dataset;
+    const { home = "TH", key = "" } = dialog.dataset;
+    clearOldChoice(key);
     const forced = new URLSearchParams(location.search).get("geo")?.toUpperCase() ?? null;
     const forcedValid = forced && /^[A-Z]{2}$/.test(forced) ? forced : null;
 
-    if (!forcedValid && readChoice(key, Number(days))) return;
+    if (!forcedValid && readChoice(key)) return;
 
     const country = forcedValid ?? (await lookupCountry());
     // XX = unknown, T1 = Tor: not a real country, so no claim about location.

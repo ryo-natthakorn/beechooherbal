@@ -12,9 +12,9 @@ export const GLOBAL_SITE_URL = "https://beechoo.com/";
 /** ISO 3166-1 alpha-2 code of the country this site serves. */
 export const HOME_COUNTRY = "TH";
 
-/** localStorage key holding the visitor's pop-up choice, and how long it lasts. */
+/** Storage key for the visitor's pop-up choice. Kept for one visit only (sessionStorage);
+ *  the same key in localStorage, left by the old 30-day version, is cleared on load. */
 export const REGION_CHOICE_KEY = "beechoo_region_choice";
-export const REGION_CHOICE_DAYS = 30;
 
 export const REGION_COPY = {
   en: {
