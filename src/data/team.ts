@@ -90,13 +90,13 @@ export const TEAM: TeamMember[] = [
     photo: crispinPhoto,
     bio: [
       {
-        en: "Crispin William Francis is the managing director and co-founder of R.C. Business Group. The Group owns the Thailand master franchise of Bee Choo Origin and Bee Choo Ladies (located at 5 Pahang Street, Singapore 198606).",
-        th: "คริสปิน วิลเลี่ยม ฟรานซิส (Director, Crispin William Francis) กรรมการผู้จัดการ และผู้ร่วมก่อตั้ง อาร์ ซี บิซซิเนส กรุ๊ป ซึ่งเป็นเจ้าของแฟรนไชน์ บีชู ออริจิน ในประเทศไทย และ บีชู เลดี้ ในสิงคโปร์",
+        en: "Crispin W. Francis is the Country manager of Bee Choo Thailand (R.C. Herbal Co., pte ltd). The Group owns the Thailand master franchise of Bee Choo Origin and Bee Choo Ladies (located at 5 Pahang Street, Singapore 198606).",
+        th: "คริสปิน ดับเบิลยู ฟรานซิส (Country Manager, Crispin W. Francis) ผู้จัดการประจำประเทศของ บีชู ประเทศไทย (R.C. Herbal Co., pte ltd) ซึ่งเป็นเจ้าของแฟรนไชน์ บีชู ออริจิน ในประเทศไทย และ บีชู เลดี้ ในสิงคโปร์",
       },
       {
-        en: "Crispin is a serial entrepreneur who also co-founded Bee Choo Ladies together with Rick Lim. Before venturing into the beauty business, Crispin was an investment analyst analyzing Corporate M&A, he was frequently quoted by major financial news agency such as Bloomberg and Reuters.",
+        en: "Before venturing into the beauty business, Crispin was an investment analyst analyzing Corporate M&A, he was frequently quoted by major financial news agency such as Bloomberg and Reuters.",
         // Legacy source splits this sentence mid-clause across two <p> tags; joined here — same convention as the treatment pages (see inventory/scripts/06-copy-parity.mjs SKIP list).
-        th: "คริสปินเป็นนักลงทุนทางการเงินและผู้ก่อตั้ง บีชู เลดี้ ร่วมกับริค ลิม ก่อนที่จะหันมาจับธุรกิจความงาม คริสปิน ได้ทำงานเป็นผู้วิเคราะห์ด้านการลงทุนร่วมกับ M&A และได้ถูกกล่าวถึงในนิตยสารการเงินที่โด่งเช่น บลูมเบิร์กและรอยเตอร์สอยู่บ่อยครั้ง",
+        th: "ก่อนที่จะหันมาจับธุรกิจความงาม คริสปิน ได้ทำงานเป็นผู้วิเคราะห์ด้านการลงทุนร่วมกับ M&A และได้ถูกกล่าวถึงในนิตยสารการเงินที่โด่งเช่น บลูมเบิร์กและรอยเตอร์สอยู่บ่อยครั้ง",
       },
       {
         en: "Crispin believes in restoring customer's beauty and confidence by solving their hair problems using organic and natural means. Crispin is a strong advocate of affordable and honest hair care solutions. He often shares with his staffs: “There is nothing more satisfying than seeing customers regain their beauty and confidence.”",
